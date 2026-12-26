@@ -1,7 +1,5 @@
 ﻿# DES
 
-Repo tham khảo: [tarequeh/DES](https://github.com/tarequeh/DES.git).
+Trịnh Minh Quân - 20233599
 
-- `include/`, `src/` và `tests/unit/` chứa một bộ ba tệp cho mỗi hàm: header, mã C và kiểm thử riêng.
-- `tests/integration/test_des.c` dành cho kiểm thử mã hóa và giải mã DES, đối chiếu trạng thái trung gian với ví dụ trên bảng.
-- Các tệp C, header và test hiện là khung trống.
+DES (Data Encryption Standard) là thuật toán mã hóa đối xứng, dùng chung một khóa để mã hóa và giải mã. DES xử lý dữ liệu theo từng khối 64 bit và sử dụng khóa có 56 bit hiệu dụng. Mỗi khối trải qua 16 vòng xử lý theo cấu trúc Feistel.
