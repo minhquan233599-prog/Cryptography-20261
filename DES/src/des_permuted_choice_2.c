@@ -1,4 +1,5 @@
 #include "des_permuted_choice_2.h"
+#include "des_permute.h"
 
 uint64_t des_permuted_choice_2(uint64_t key)
 {
@@ -11,14 +12,6 @@ uint64_t des_permuted_choice_2(uint64_t key)
         48, 44, 49, 39, 56, 34, 53,
         46, 42, 50, 36, 29, 32
     };
-    uint64_t result = 0;
 
-    /* Vi tri dau tien tinh tu bit ngoai cung ben trai. */
-    for (int i = 0; i < 48; i++) {
-        int shift = 56 - pc[i];
-        uint64_t bit = (key >> shift) & 1;
-        result = (result << 1) | bit;
-    }
-
-    return result;
+    return des_permute(key, 56, pc, 48);
 }

@@ -1,4 +1,5 @@
 #include "des_initial_permutation.h"
+#include "des_permute.h"
 
 uint64_t des_initial_permutation(uint64_t block)
 {
@@ -12,14 +13,6 @@ uint64_t des_initial_permutation(uint64_t block)
         61, 53, 45, 37, 29, 21, 13,  5,
         63, 55, 47, 39, 31, 23, 15,  7
     };
-    uint64_t result = 0;
 
-    /* Lay tung bit theo bang IP roi gan vao cuoi ket qua. */
-    for (int i = 0; i < 64; i++) {
-        int shift = 64 - ip[i];
-        uint64_t bit = (block >> shift) & 1;
-        result = (result << 1) | bit;
-    }
-
-    return result;
+    return des_permute(block, 64, ip, 64);
 }
