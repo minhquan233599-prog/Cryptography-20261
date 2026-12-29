@@ -1,4 +1,5 @@
 #include "des_expand_right_half.h"
+#include "des_permute.h"
 
 uint64_t des_expand_right_half(uint32_t right)
 {
@@ -12,14 +13,6 @@ uint64_t des_expand_right_half(uint32_t right)
         24, 25, 26, 27, 28, 29,
         28, 29, 30, 31, 32,  1
     };
-    uint64_t result = 0;
 
-    /* Bang E danh so bit tu trai sang phai, bat dau tu 1. */
-    for (int i = 0; i < 48; i++) {
-        int shift = 32 - expansion[i];
-        uint32_t bit = (right >> shift) & 1;
-        result = (result << 1) | bit;
-    }
-
-    return result;
+    return des_permute(right, 32, expansion, 48);
 }

@@ -1,4 +1,5 @@
 #include "des_final_permutation.h"
+#include "des_permute.h"
 
 uint64_t des_final_permutation(uint64_t block)
 {
@@ -12,14 +13,6 @@ uint64_t des_final_permutation(uint64_t block)
         34,  2, 42, 10, 50, 18, 58, 26,
         33,  1, 41,  9, 49, 17, 57, 25
     };
-    uint64_t result = 0;
 
-    /* Lay tung bit theo bang FP, tinh tu trai sang phai. */
-    for (int i = 0; i < 64; i++) {
-        int shift = 64 - fp[i];
-        uint64_t bit = (block >> shift) & 1;
-        result = (result << 1) | bit;
-    }
-
-    return result;
+    return des_permute(block, 64, fp, 64);
 }
