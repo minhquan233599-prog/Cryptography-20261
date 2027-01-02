@@ -28,6 +28,23 @@ bool des_cbc_encrypt(uint8_t *data, size_t *length, size_t capacity, uint64_t ke
     return true;
 }
 
+static bool valid_pkcs7_padding(uint64_t last_block)
+{
+    /* Moi byte dem phai bang so byte dem o cuoi khoi. */
+    uint8_t padding = last_block & 0xFF;
+    if (padding == 0 || padding > 8) {
+        return false;
+    }
+
+    for (int i = 0; i < padding; i++) {
+        if ((last_block & 0xFF) != padding) {
+            return false;
+        }
+        last_block >>= 8;
+    }
+    return true;
+}
+
 bool des_cbc_decrypt(uint8_t *data, size_t *length, uint64_t key, uint64_t iv)
 {
     if (data == NULL || length == NULL || *length == 0 || *length % 8 != 0) {
@@ -44,17 +61,9 @@ bool des_cbc_decrypt(uint8_t *data, size_t *length, uint64_t key, uint64_t iv)
 
         uint64_t block = des_load_block(data + start);
         uint64_t plain = des_decrypt_block(block, key) ^ previous;
-        if (end == *length) {
-            /* Kiem tra dem truoc khi ghi de ban ma. */
-            size_t padding = plain & 0xFF;
-            if (padding == 0 || padding > 8) {
-                return false;
-            }
-            for (size_t i = 0; i < padding; i++) {
-                if (((plain >> (8 * i)) & 0xFF) != padding) {
-                    return false;
-                }
-            }
+        /* Kiem tra dem truoc khi ghi de ban ma. */
+        if (end == *length && !valid_pkcs7_padding(plain)) {
+            return false;
         }
         des_store_block(plain, data + start);
     }
